@@ -1,5 +1,6 @@
 import CityFilter from "./components/cityFilter/CityFilter";
 import MapComponent from "./components/map/MapComponent";
+import Spinner from "./components/spinner/Spinner";
 import StationsList from "./components/stationList/StationsList";
 import { useStations } from "./hooks/useStations";
 import { useState } from "react";
@@ -9,7 +10,7 @@ export default function App() {
   const [highlightedStationId, setHighlightedStationId] = useState<number>();
   const [filterCity, setFilterCity] = useState("");
 
-  if (loading) return <div>Loading stations...</div>;
+  if (loading) return <Spinner />;
   if (error) return <div className="text-red-500">{error}</div>;
 
   const filteredStations = filterCity
